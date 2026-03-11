@@ -1,0 +1,137 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Wrench, Car, Phone, Calendar } from "lucide-react";
+import { useState } from "react";
+
+export default function GhunasAutoRepair() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    vehicle: "",
+    service: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Booking request sent! We will contact you shortly.");
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white p-6">
+      <header className="text-center mb-10">
+        <h1 className="text-4xl font-bold text-red-500">Ghuna's Convenient Auto Repair LLC</h1>
+        <p className="text-lg text-yellow-400 mt-2">
+          Professional Mobile Mechanic • Domestic & Foreign Vehicles
+        </p>
+
+        <a href="tel:+10000000000">
+          <Button className="mt-4 bg-green-600 text-white text-lg px-6">
+            <Phone className="mr-2" /> Click to Call
+          </Button>
+        </a>
+      </header>
+
+      <section className="grid md:grid-cols-3 gap-6">
+        <Card className="bg-neutral-900">
+          <CardContent className="p-6 text-center">
+            <Wrench className="mx-auto mb-3" />
+            <h2 className="text-xl font-semibold">Diagnostics</h2>
+            <p>Accurate troubleshooting for engine lights and vehicle issues.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-neutral-900">
+          <CardContent className="p-6 text-center">
+            <Car className="mx-auto mb-3" />
+            <h2 className="text-xl font-semibold">Brake & Engine Repair</h2>
+            <p>Reliable repairs for domestic and foreign vehicles.</p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-neutral-900">
+          <CardContent className="p-6 text-center">
+            <Calendar className="mx-auto mb-3" />
+            <h2 className="text-xl font-semibold">Mobile Service</h2>
+            <p>Convenient on-site auto repair at your home or job.</p>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="mt-16 max-w-2xl mx-auto">
+        <h2 className="text-3xl font-bold text-red-500 text-center mb-6">
+          Book a Repair Appointment
+        </h2>
+
+        <form
+          onSubmit={handleSubmit}
+          className="bg-neutral-900 p-6 rounded-2xl space-y-4"
+        >
+          <input
+            name="name"
+            placeholder="Your Name"
+            value={form.name}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-black border border-gray-700"
+            required
+          />
+
+          <input
+            name="phone"
+            placeholder="Phone Number"
+            value={form.phone}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-black border border-gray-700"
+            required
+          />
+
+          <input
+            name="vehicle"
+            placeholder="Vehicle Make & Model"
+            value={form.vehicle}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-black border border-gray-700"
+          />
+
+          <input
+            name="service"
+            placeholder="Service Needed (Brakes, Alternator, etc.)"
+            value={form.service}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-black border border-gray-700"
+          />
+
+          <textarea
+            name="message"
+            placeholder="Describe the problem"
+            value={form.message}
+            onChange={handleChange}
+            className="w-full p-3 rounded bg-black border border-gray-700"
+          />
+
+          <Button className="w-full bg-green-600 text-lg">
+            Submit Booking Request
+          </Button>
+        </form>
+      </section>
+
+      <section className="mt-16 text-center">
+        <h2 className="text-3xl font-bold text-yellow-400">Why Choose Us</h2>
+        <p className="mt-4 max-w-xl mx-auto text-gray-300">
+          Ghuna's Convenient Auto Repair LLC provides honest, reliable, and
+          professional automotive service. We work on all domestic and foreign
+          vehicles and specialize in convenient mobile repairs to get you back
+          on the road quickly and safely.
+        </p>
+      </section>
+
+      <footer className="mt-16 text-center text-sm text-gray-400">
+        © {new Date().getFullYear()} Ghuna's Convenient Auto Repair LLC
+      </footer>
+    </div>
+  );
+}
